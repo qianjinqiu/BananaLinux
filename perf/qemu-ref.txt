@@ -1,0 +1,8 @@
+# perf/qemu-ref.txt : the emulator-state reference every optimization of this round is compared with
+# (perf/qemu-run.sh defaults: the White scene from the owner's resume state, 600 frames, headless under qemu-user;
+# re-established 2026-12-19 16:00 after WSL's /tmp was wiped, from perf/push/baseline = the 0.8.0.4 source,
+# and byte-identical to the integrated tree of this round with all its settings off, PGO and non-PGO builds alike)
+audio   sha256 f4a1e365e3e9b5e6f43e327c7068d1d2ccbc5369368d326d3cdfadf5b1d110b9   (1925584 bytes)
+ram     sha256 190842fdc73ef534d839840613d588a9076ef5205c3c2a2250a1b158c506eaf3   (12492 bytes: a hash per frame)
+# to compare a build: wsl bash /mnt/e/bananaos/.ref/perf/qemu-run.sh <aarch64 bananads> <tag> 600
+#   then cmp /tmp/q-<tag>/audio /tmp/q-base1/audio && cmp /tmp/q-<tag>/ram /tmp/q-base1/ram
